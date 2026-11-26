@@ -1,18 +1,32 @@
 # Portafolio 2026
 
-Portafolio de **Mariana Fuentes** (Creación Digital). Al hacer scroll, una esfera de partículas se convierte en un objeto distinto en cada capítulo (computador → poster → celular → cámara → luz de estudio → "hola."). Los trabajos de cada capítulo aparecen junto a su objeto.
+Portafolio de **Mariana Fuentes** (Creación Digital, Universidad El Bosque).
+
+Al inicio hay un estudio 3D con objetos estilo "clay" (como un render de Blender). Cada objeto abre una parte del portafolio:
+
+| Objeto | Abre |
+|---|---|
+| Computador | UI/UX & Web |
+| Poster | Posters & Publicidad |
+| Celular | Creación de contenido |
+| Cámara | Foto & Video |
+| Estrella | 3D & Render |
+| Cerezas / zapatillas de ballet | Sobre mí |
+| Dona | Herramientas |
+| Apple Watch | Contacto |
+| Bola disco | Modo fiesta ✦ |
+
+Los objetos se pueden arrastrar para girarlos. Al bajar, la cámara vuela hacia dentro del estudio.
 
 ## Estructura
 
 ```
-index.html          → esqueleto de la página
-css/portfolio.css   → estilos (modo claro/oscuro con el botón "Luz")
-js/data.js          → TODO el contenido: perfil, capítulos y trabajos
-js/shapes.js        → formas de partículas (primitivas + dibujos en canvas, o .glb de Blender)
-js/app.js           → escena Three.js, scroll, cursor, HUD
+index.html        → esqueleto: carga (Apple Watch), panel y visor
+css/studio.css    → estilos (rosado, matcha, cereza)
+js/data.js        → TODO el contenido: perfil, trabajos, carrera, herramientas y gustos
+js/site.js        → secciones, panel de trabajos, visor, filtros
+js/scene.js       → escena 3D (Three.js): objetos, vuelo, arrastrar, modo fiesta
 ```
-
-El sitio anterior (`gestion.html`, `css/style.css`, `js/main.js`, `js/effects.js`, `data/info.json`, …) sigue en la carpeta, pero `index.html` ya no lo usa.
 
 ## Verlo en local
 
@@ -22,17 +36,7 @@ Usa **Live Server** (clic derecho en `index.html` → *Open with Live Server*). 
 
 Todo está en `js/data.js`:
 
-- **Perfil:** nombre, correo, redes, bio y foto.
-- **Trabajos:** en cada capítulo, `works`. Pon `image: 'assets/img/mi-trabajo.jpg'` o `video: 'assets/videos/reel.mp4'`. `ratio` es la proporción de la tarjeta (`'16/9'`, `'4/5'`, `'9/16'`…) y `link` es opcional.
-- **Capítulos:** puedes cambiar el orden, el título y la frase.
-
-## Usar tus modelos de Blender
-
-1. Exporta el objeto como **glTF binario (.glb)**: *File → Export → glTF 2.0*, con *Apply Modifiers* activado.
-2. Guárdalo en `assets/models/`.
-3. En `js/data.js`, en el capítulo correspondiente: `model: 'assets/models/camara.glb'`.
-
-Las partículas se reparten sobre la superficie de todas las mallas del modelo. Tips:
-- No hace falta textura ni material: solo importa la forma.
-- El detalle se nota en la **silueta y los bordes** (lente, botones, teclas). Las superficies grandes y planas se ven como "relleno".
-- Si el modelo falla al cargar, se usa la forma por defecto y aparece un aviso en la consola.
+- **Perfil:** nombre, correo, celular, bio y foto.
+- **Trabajos:** en cada capítulo, `works`. Pon `image: 'assets/img/mi-trabajo.jpg'` o `video: 'assets/videos/reel.mp4'`; `ratio` es la proporción (`'16/9'`, `'4/5'`…) y `full: true` la muestra sin recortes. Los trabajos sin imagen ni video no se muestran.
+- **Herramientas:** lista `tools`.
+- **Sobre mí:** lista `about.likes`.

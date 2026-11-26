@@ -13,6 +13,7 @@ export const profile = {
   lastName: 'Fuentes',
   initials: 'MF',
   role: 'Creación Digital',
+  school: 'Universidad El Bosque',
   disciplines: ['UI/UX', 'Posters', 'Contenido', '3D'],
   bio: 'Estudio Creación Digital en la Universidad El Bosque. Diseño todo lo que vive en una pantalla: interfaces, piezas gráficas, contenido y objetos 3D.',
   location: 'Bogotá, CO',
@@ -21,10 +22,15 @@ export const profile = {
   photo: 'assets/img/mariana.jpg',
   // parte de la foto que se vuelve partículas al inicio: [x, y, ancho, alto] en fracciones (0–1)
   photoCrop: [0.31, 0.29, 0.36, 0.3],
-  socials: [],
+  // Redes de contacto: pega el link completo en url (si está vacío, no se muestra)
+  socials: [
+    { label: 'Instagram', icon: 'instagram', url: 'https://www.instagram.com/_mariisssss_/' },
+    { label: 'WhatsApp', icon: 'whatsapp', url: 'https://wa.me/573023129387' },
+    { label: 'LinkedIn', icon: 'linkedin', url: 'https://www.linkedin.com/in/mariana-fuentes-443466377/' },
+  ],
 };
 
-// shape: laptop | poster | phone | camera | light  (formas incluidas)
+// Cada capítulo es un objeto de la escena 3D (computador, poster, celular, cámara, estrella)
 export const chapters = [
   {
     id: 'web',
@@ -80,8 +86,8 @@ export const chapters = [
   },
   {
     id: '3d',
-    shape: 'light',
-    object: 'Luz de estudio',
+    shape: 'star',
+    object: 'Estrella',
     title: '3D & Render',
     line: 'Objetos que no existen, iluminados como si sí.',
     model: null,
@@ -91,4 +97,39 @@ export const chapters = [
       { title: 'Social en 3D', type: 'Blender · Render', year: 2026, ratio: '4/5', tone: '#b4b4b4', image: 'assets/img/3d-celular.jpg', link: '' },
     ],
   },
+];
+
+// Sección "Creación Digital": qué es la carrera
+export const career = {
+  title: '¿Qué es Creación Digital?',
+  line: 'Es la carrera donde el diseño, la tecnología y la narrativa se encuentran. Aprendo a crear experiencias completas: desde una interfaz hasta un objeto 3D.',
+  pillars: [
+    { icon: 'star', name: 'Diseño', text: 'Interfaces, posters y piezas gráficas.' },
+    { icon: 'watch', name: 'Tecnología', text: 'Webs que se mueven y responden.' },
+    { icon: 'cherry', name: '3D', text: 'Objetos y escenas en Blender.' },
+    { icon: 'dance', name: 'Narrativa', text: 'Contenido, foto y video que cuentan algo.' },
+  ],
+};
+
+// Sección "Sobre mí": lo que te gusta (icon: sparkle | dance | music | paint | donut | star | cherry | watch | matcha; text es opcional)
+export const about = {
+  likes: [
+    { icon: 'sparkle', label: 'Crear experiencias nuevas' },
+    { icon: 'dance', label: 'Danza' },
+    { icon: 'music', label: 'Música' },
+    { icon: 'paint', label: 'Pintar' },
+    { icon: 'donut', label: 'Las donas' },
+  ],
+};
+
+// Sección "Herramientas": se ven como apps (app: figma | illustrator | photoshop | blender | painter | capcut | canva | github)
+export const tools = [
+  { app: 'figma', name: 'Figma', use: 'UI/UX y prototipos' },
+  { app: 'illustrator', name: 'Illustrator', use: 'Ilustración y vectores' },
+  { app: 'photoshop', name: 'Photoshop', use: 'Edición y composición' },
+  { app: 'blender', name: 'Blender', use: 'Modelado y render 3D' },
+  { app: 'painter', name: 'Substance Painter', use: 'Texturas para 3D' },
+  { app: 'capcut', name: 'CapCut', use: 'Edición de video' },
+  { app: 'canva', name: 'Canva', use: 'Piezas rápidas y redes' },
+  { app: 'github', name: 'GitHub', use: 'Código y publicación web' },
 ];
